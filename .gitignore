@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime/temp artifacts
+tmp/
+temp/
+*.tmp
+
+# OS/editor metadata
+.DS_Store
+desktop.ini
+Thumbs.db
+.idea/
+.vscode/
+
+# Generated documents / archives
+*.pdf
+*.docx
+*.zip
+
+# Environment
+.env
+.env.*
+!.env.example

@@ -1,0 +1,45 @@
+{
+  "name": "md-lossless-converter",
+  "version": "1.0.0",
+  "description": "Local Markdown to PDF/DOCX converter with fidelity-focused pipeline",
+  "main": "dist/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "postinstall": "playwright install chromium",
+    "predev": "node scripts/ensure-reference-docx.cjs",
+    "dev": "tsx watch src/server.ts",
+    "prebuild": "node scripts/ensure-reference-docx.cjs",
+    "build": "tsc --project tsconfig.json",
+    "prestart": "node scripts/ensure-reference-docx.cjs",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "install:browsers": "playwright install chromium"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@fastify/multipart": "^8.3.1",
+    "adm-zip": "^0.5.16",
+    "fastify": "^4.28.1",
+    "mdast-util-gfm": "^3.1.0",
+    "mdast-util-math": "^3.0.0",
+    "mdast-util-to-markdown": "^2.1.2",
+    "playwright": "^1.52.0",
+    "rehype-katex": "^7.0.1",
+    "rehype-raw": "^7.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.1",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^22.15.17",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  }
+}
